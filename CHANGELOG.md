@@ -12,9 +12,9 @@ All notable changes to this project will be documented here. The format follows
   findings: `hono` 4.13.23, `@hono/node-server` 2.1.11, `body-parser` 2.4.0,
   `fast-uri` 3.1.9, `ip-address` 10.7.7, `qs` 6.17.1, and `cross-spawn` 7.1.2.
   `@modelcontextprotocol/sdk` moves to 1.32.2.
-- GHSA-mrhx-c7xc-m3w5 in `zod` remains open: the only fixed line is zod 4,
-  whose migration is a separately reviewed project. The production audit and
-  the real-consumer audit gate stay red until that migration lands.
+- `zod` moves from 3.25.76 to 4.6.7, the only line that fixes
+  GHSA-mrhx-c7xc-m3w5. The production, complete, and real-consumer audits
+  report zero findings again.
 
 ### Changed
 
@@ -27,6 +27,15 @@ All notable changes to this project will be documented here. The format follows
   `actions/upload-artifact` v7.0.2, `actions/download-artifact` v8.0.2, and
   CodeQL init and analyze v4.38.3 on one commit. The reviewed release workflow
   hash is updated for the two artifact-action pins and the Node setup pin only.
+- With zod 4 the MCP SDK generates tool schemas through zod's native JSON
+  Schema output instead of `zod-to-json-schema`. The 44-tool, 5-resource, and
+  4-prompt inventory, every field, type, description, and default are
+  unchanged. The published schemas differ only by additive or equivalent
+  keywords: integers state the safe-integer bounds as `maximum` (and one
+  `minimum`), string-keyed records add `propertyNames`, open records publish
+  `additionalProperties: {}` instead of `true`, and email and date-time
+  strings add the `pattern` zod enforces. The approved tools/list digest is
+  updated for exactly that difference.
 - The artifact baseline is not regenerated here; it requires the pinned
   Node.js 24.18.0 runtime and the maintainer approval key.
 

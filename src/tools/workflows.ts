@@ -47,7 +47,7 @@ const nodeSchema = z
       .array(z.number().finite())
       .length(2)
       .describe("Node canvas position as exactly two finite numbers."),
-    parameters: preservingRecord(z.unknown()).default({}),
+    parameters: preservingRecord(z.unknown()).prefault({}),
     credentials: preservingRecord(z.unknown()).optional(),
     disabled: z.boolean().optional(),
     webhookId: identifier("Stable dynamic-webhook routing identifier when present.").optional(),
@@ -79,7 +79,7 @@ const workflowSchema = z.object({
   isArchived: z.boolean().optional(),
   nodes: z.array(nodeSchema).max(1_000),
   connections: connectionsSchema,
-  settings: preservingRecord(z.unknown()).default({}),
+  settings: preservingRecord(z.unknown()).prefault({}),
   pinData: preservingRecord(z.unknown()).nullable().optional(),
   staticData: staticDataSchema.optional(),
   nodeGroups: z.array(z.unknown()).max(1_000).optional(),
@@ -917,7 +917,7 @@ export const workflowTools: readonly ToolDefinition[] = Object.freeze([
         "Complete connection graph keyed by existing node names.",
       ),
       settings: preservingRecord(z.unknown())
-        .default({})
+        .prefault({})
         .describe("Workflow settings object (default empty object)."),
       nodeGroups: z
         .array(safeJsonValue)
