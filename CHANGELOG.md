@@ -6,6 +6,12 @@ All notable changes to this project will be documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - Frozen release candidate
+
+Version 0.3.3 is a frozen release candidate. Availability is established only
+by matching npm provenance, GitHub Release assets and signatures, and MCP
+Registry readbacks; this immutable entry is not rewritten after publication.
+
 ### Security
 
 - Transitive runtime dependencies are refreshed to clear their npm audit
@@ -36,8 +42,6 @@ All notable changes to this project will be documented here. The format follows
   `additionalProperties: {}` instead of `true`, and email and date-time
   strings add the `pattern` zod enforces. The approved tools/list digest is
   updated for exactly that difference.
-- The artifact baseline is not regenerated here; it requires the pinned
-  Node.js 24.18.0 runtime and the maintainer approval key.
 
 ## [0.3.2] - Frozen release candidate
 
@@ -421,6 +425,7 @@ Registry readbacks; this immutable entry is not rewritten after publication.
   publishable history; authenticated public release receipts remain supported.
 
 [Unreleased]: #unreleased
+[0.3.3]: #033---frozen-release-candidate
 [0.3.2]: #032---frozen-release-candidate
 [0.3.1]: #031---frozen-release-candidate
 [0.3.0]: #030---frozen-release-candidate
