@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { parseAllDocuments, stringify } from "yaml";
 
 const EXPECTED_RELEASE_SEMANTIC_SHA256 =
-  "89b75adf55355f5de8a13508afb29c6b7ccbf34fc77975a42ca4fab0746953a1";
+  "7e1c88909486097f87ad25058fa4d9db044de9bc1c4b6a471d2a6765de13de91";
 
 function fail(message) {
   throw new Error(message);
@@ -124,24 +124,20 @@ const NPM_PROPAGATION_RUN = Object.freeze([
   "set -euo pipefail",
   'package_name="$(node -p \'require("./package.json").name\')"',
   'package_version="$(node -p \'require("./package.json").version\')"',
-  'package_spec="${package_name}@${package_version}"',
-  "for attempt in $(seq 1 24); do",
-  'metadata="$(npm view "${package_spec}" dist.tarball --json 2>/dev/null || true)"',
-  'tarball_url="$(jq -r \'if type == "string" then . else empty end\' <<<"${metadata}")"',
-  'if [ -n "${tarball_url}" ]; then',
   'expected_url="https://registry.npmjs.org/${package_name}/-/${package_name}-${package_version}.tgz"',
+  "deadline=$((SECONDS + 900))",
+  'while [ "${SECONDS}" -lt "${deadline}" ]; do',
+  'if tarball_url="$(curl --fail --silent --max-time 20 "https://registry.npmjs.org/${package_name}/${package_version}" | jq -r \'.dist.tarball\')"; then',
   'test "${tarball_url}" = "${expected_url}"',
   'if observed_sha256="$(curl --fail --location --silent --show-error --max-time 60 "${tarball_url}" | sha256sum | cut -d \' \' -f 1)"; then',
   'test "${observed_sha256}" = "${APPROVED_NPM_TARBALL_SHA256}"',
   "exit 0",
   "fi",
   "fi",
-  'if [ "${attempt}" -eq 24 ]; then',
-  'echo "The exact npm tarball did not become public before the release deadline." >&2',
-  "exit 1",
-  "fi",
   "sleep 5",
   "done",
+  'echo "The exact npm tarball did not become public before the release deadline." >&2',
+  "exit 1",
 ]);
 
 const REGISTRY_PUBLISH_RUN = Object.freeze([
