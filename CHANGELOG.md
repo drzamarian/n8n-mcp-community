@@ -6,6 +6,22 @@ All notable changes to this project will be documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - Frozen release candidate
+
+Version 0.3.4 is a frozen release candidate. Availability is established only
+by matching npm provenance, GitHub Release assets and signatures, and MCP
+Registry readbacks; this immutable entry is not rewritten after publication.
+
+Version 0.3.3 was tagged but never published. This version ships the same
+runtime.
+
+### Fixed
+
+- The release workflow waits up to 15 minutes for the published npm version
+  and polls the registry version document directly. The 0.3.2 publication
+  stopped after npm accepted the package because the two-minute `npm view`
+  wait expired, which left the MCP Registry and the GitHub Release unpublished.
+
 ## [0.3.3] - Frozen release candidate
 
 Version 0.3.3 is a frozen release candidate. Availability is established only
@@ -425,6 +441,7 @@ Registry readbacks; this immutable entry is not rewritten after publication.
   publishable history; authenticated public release receipts remain supported.
 
 [Unreleased]: #unreleased
+[0.3.4]: #034---frozen-release-candidate
 [0.3.3]: #033---frozen-release-candidate
 [0.3.2]: #032---frozen-release-candidate
 [0.3.1]: #031---frozen-release-candidate
