@@ -110,7 +110,7 @@ function parseOrThrow<S extends z.ZodTypeAny>(schema: S, value: unknown): z.outp
       "The public n8n API response did not match the supported schema.",
     );
   }
-  return parsed.data as z.output<S>;
+  return parsed.data;
 }
 
 function timestampMs(value: string | null | undefined): number | undefined {

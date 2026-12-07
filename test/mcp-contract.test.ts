@@ -472,7 +472,7 @@ function toolDefinitionMatrixViolations(
 }
 
 const APPROVED_TOOL_METADATA_SHA256 =
-  "af0121339e9ad2257e7364ed9818529a6b7004d7b915f03b54fa03204da2120f";
+  "7d6ddd6cdb44bc71c3663e6b73ec5f9ee22102a7ed830b898bc886abf5003be9";
 
 function canonicalize(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalize);
