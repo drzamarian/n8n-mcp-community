@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.3.2",
+  "packageVersion": "0.3.3",
   "npm": {
-    "sha256": "991bf9ad0e7aaee808c706a56ff3e7d4357d1d98d94e74e8f5733c06225a8e33",
+    "sha256": "500a61eeed6657a2f4a9e5026ae380b59b1d4e0f96a470d7ddee72f5ee4b92a1",
     "fileCount": 60,
     "files": [
       "CHANGELOG.md",
@@ -68,9 +68,9 @@
     ]
   },
   "mcpb": {
-    "sha256": "d9d1f526367642db720adcd6504a5777370bcab9f31298b4eafa3defa3c029eb",
-    "totalFileCount": 2193,
-    "dependencyFileCount": 2154,
+    "sha256": "b6f852cd2cb3c9f24222a1fcbca713745184498995ee01f4c408ccec3c824f6e",
+    "totalFileCount": 2412,
+    "dependencyFileCount": 2373,
     "runtimeFiles": [
       "config.js",
       "content/node-docs.js",
@@ -151,7 +151,7 @@
     ]
   },
   "release": {
-    "serverJsonSha256": "82dd9f5586991a836625a2b6053503d9c8bc552d061620e989a91d7e7ee0619c",
-    "sbomCanonicalSha256": "e5757e58812f04458d4ed1f6bdf517e2501c91061f32c6862f4f4451dc85d282"
+    "serverJsonSha256": "2cd316ff19698e159aa657f0607832a9dc1c15ede43d5ee79b233f653ad84c93",
+    "sbomCanonicalSha256": "93fc7c5efcd1deb9a0a1053f33451fadd808f21e12bc4017ef5e5ed924b533da"
   }
 }
