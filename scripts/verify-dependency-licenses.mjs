@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_INVENTORY = Object.freeze({
-  packagePaths: 187,
-  uniqueComponents: 186,
+  packagePaths: 188,
+  uniqueComponents: 187,
   runtimePackagePaths: 94,
-  developmentPackagePaths: 93,
+  developmentPackagePaths: 94,
 });
 const ALLOWED_LICENSES = new Set([
   "Apache-2.0",
