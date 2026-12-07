@@ -248,7 +248,7 @@ export function defineTool<Shape extends ZodRawShape>(spec: ToolSpec<Shape>): To
     outputDataDescription: spec.outputDataDescription,
     validateInput: (input: unknown): unknown => inputSchema.parse(input),
     register(server: McpServer, context: ToolContext): void {
-      server.registerTool(
+      server.registerTool<typeof outputSchema, typeof inputSchema>(
         spec.name,
         {
           title: spec.title,

@@ -1,6 +1,6 @@
 # Security model
 
-This document describes the controls and residual risks of the v0.3.2 source
+This document describes the controls and residual risks of the v0.3.3 source
 candidate. It is a threat model, not a claim that the software or the connected
 n8n instance is invulnerable.
 
@@ -157,7 +157,7 @@ native confirmations based on the published MCP annotations.
 
 ### Downstream dependency resolution
 
-The pinned MCP SDK 1.32.1 permits the patched `@hono/node-server` 2.x line
+The pinned MCP SDK 1.32.2 permits the patched `@hono/node-server` 2.x line
 directly, so this project no longer needs a package-root override that
 downstream consumers would not inherit. Its Express range also resolves
 Express 5.3.0 with `proxy-addr` 2.0.8 in this candidate. The verification gate

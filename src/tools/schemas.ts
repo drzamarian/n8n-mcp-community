@@ -73,27 +73,30 @@ function restoredOwnRecordKey(key: string): string {
 
 type PreservingRecordSchema<ValueSchema extends z.ZodTypeAny> = z.ZodType<
   Record<string, z.output<ValueSchema>>,
-  z.ZodTypeDef,
   unknown
 >;
 
-// Zod v3 intentionally skips an own `__proto__` key while parsing records. Reversibly escape
+// Zod intentionally skips an own `__proto__` key while parsing records. Reversibly escape
 // every colliding key before its value validation. Safe-key records keep ordinary object
 // semantics; records with prototype-related keys use a null prototype so trusted upstream JSON
 // can never disappear or mutate Object.prototype before sanitization.
 export function preservingRecord<ValueSchema extends z.ZodTypeAny>(
   valueSchema: ValueSchema,
 ): PreservingRecordSchema<ValueSchema> {
-  const parsed = z.preprocess((value) => {
-    if (!isRecord(value)) return value;
-    const escaped = Object.create(null) as Record<string, unknown>;
-    for (const [key, child] of Object.entries(value)) {
-      escaped[escapedOwnRecordKey(key)] = child;
-    }
-    return escaped;
-  }, z.record(valueSchema));
+  const parsed = z.preprocess(
+    (value) => {
+      if (!isRecord(value)) return value;
+      const escaped = Object.create(null) as Record<string, unknown>;
+      for (const [key, child] of Object.entries(value)) {
+        escaped[escapedOwnRecordKey(key)] = child;
+      }
+      return escaped;
+    },
+    z.record(z.string(), valueSchema),
+  );
 
-  return parsed.transform((value) => {
+  // overwrite, not transform: Zod v4 refuses to publish a JSON Schema for a trailing transform.
+  return parsed.overwrite((value) => {
     const restoredEntries = Object.entries(value).map(
       ([key, child]) => [restoredOwnRecordKey(key), child] as const,
     );

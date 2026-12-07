@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { parseAllDocuments, stringify } from "yaml";
 
 const EXPECTED_RELEASE_SEMANTIC_SHA256 =
-  "8e4fbef339968fd89b8e6659046701202ba2f112083ed05da5f7e28f577b6824";
+  "89b75adf55355f5de8a13508afb29c6b7ccbf34fc77975a42ca4fab0746953a1";
 
 function fail(message) {
   throw new Error(message);

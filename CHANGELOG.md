@@ -6,6 +6,43 @@ All notable changes to this project will be documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.3] - Frozen release candidate
+
+Version 0.3.3 is a frozen release candidate. Availability is established only
+by matching npm provenance, GitHub Release assets and signatures, and MCP
+Registry readbacks; this immutable entry is not rewritten after publication.
+
+### Security
+
+- Transitive runtime dependencies are refreshed to clear their npm audit
+  findings: `hono` 4.13.23, `@hono/node-server` 2.1.11, `body-parser` 2.4.0,
+  `fast-uri` 3.1.9, `ip-address` 10.7.7, `qs` 6.17.1, and `cross-spawn` 7.1.2.
+  `@modelcontextprotocol/sdk` moves to 1.32.2.
+- `zod` moves from 3.25.76 to 4.6.7, the only line that fixes
+  GHSA-mrhx-c7xc-m3w5. The production, complete, and real-consumer audits
+  report zero findings again.
+
+### Changed
+
+- Development tooling is updated: `eslint` 10.16.0, `typescript-eslint` 8.74.0,
+  `prettier` 3.10.1, `globals` 17.14.0, and `@types/node` 22.20.7. The approved
+  dependency inventory grows by one development package,
+  `@isaacs/nonrecursive-glob-match` 1.1.0 (BlueOak-1.0.0), required by
+  `minimatch` 11.
+- Workflow actions are repinned to `actions/setup-node` v7.1.0,
+  `actions/upload-artifact` v7.0.2, `actions/download-artifact` v8.0.2, and
+  CodeQL init and analyze v4.38.3 on one commit. The reviewed release workflow
+  hash is updated for the two artifact-action pins and the Node setup pin only.
+- With zod 4 the MCP SDK generates tool schemas through zod's native JSON
+  Schema output instead of `zod-to-json-schema`. The 44-tool, 5-resource, and
+  4-prompt inventory, every field, type, description, and default are
+  unchanged. The published schemas differ only by additive or equivalent
+  keywords: integers state the safe-integer bounds as `maximum` (and one
+  `minimum`), string-keyed records add `propertyNames`, open records publish
+  `additionalProperties: {}` instead of `true`, and email and date-time
+  strings add the `pattern` zod enforces. The approved tools/list digest is
+  updated for exactly that difference.
+
 ## [0.3.2] - Frozen release candidate
 
 Version 0.3.2 is a frozen release candidate. Availability is established only
@@ -388,6 +425,7 @@ Registry readbacks; this immutable entry is not rewritten after publication.
   publishable history; authenticated public release receipts remain supported.
 
 [Unreleased]: #unreleased
+[0.3.3]: #033---frozen-release-candidate
 [0.3.2]: #032---frozen-release-candidate
 [0.3.1]: #031---frozen-release-candidate
 [0.3.0]: #030---frozen-release-candidate
