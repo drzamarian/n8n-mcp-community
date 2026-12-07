@@ -13,8 +13,8 @@ updates:
       default-days: 7
     labels: [dependencies]
     ignore:
-      # zod 4 replaces the JSON Schema generation path the tool contracts pin;
-      # migrating is a reviewed project, not a routine bump.
+      # A zod major can replace the JSON Schema generation path the tool
+      # contracts pin; migrating is a reviewed project, not a routine bump.
       - dependency-name: zod
         update-types: ["version-update:semver-major"]
       # Node type majors move only together with the supported runtime

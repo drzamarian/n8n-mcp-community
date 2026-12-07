@@ -80,10 +80,10 @@ export const IntrospectInputSchema = z
       input.maxExecutions > 25
     ) {
       context.addIssue({
-        code: z.ZodIssueCode.too_big,
+        code: "too_big",
         maximum: 25,
         inclusive: true,
-        type: "number",
+        origin: "number",
         path: ["maxExecutions"],
         message: "Quick profile supports at most 25 executions",
       });
