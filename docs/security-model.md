@@ -1,6 +1,6 @@
 # Security model
 
-This document describes the controls and residual risks of the v0.3.4 source
+This document describes the controls and residual risks of the v0.3.5 source
 candidate. It is a threat model, not a claim that the software or the connected
 n8n instance is invulnerable.
 

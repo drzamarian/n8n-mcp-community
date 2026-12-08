@@ -6,6 +6,26 @@ All notable changes to this project will be documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.5] - Frozen release candidate
+
+Version 0.3.5 is a frozen release candidate. Availability is established only
+by matching npm provenance, GitHub Release assets and signatures, and MCP
+Registry readbacks; this immutable entry is not rewritten after publication.
+
+Versions 0.3.3 and 0.3.4 were tagged but never published. This version ships
+the same runtime.
+
+### Security
+
+- The MCPB signing identity is rotated. The previous private keys were lost in
+  a disk failure before 0.3.4 could be signed. They were not disclosed, and
+  bundles signed for 0.3.2 and earlier still verify against the chain pinned in
+  their own release commits. SHA-256 of each DER certificate:
+  - Trust anchor: `2daa9ff0eb7b808032382225f213fbf341b81dd2976ea8ea097c21c00ff0de5f`
+    becomes `346ac09703500c0a171ee501c7c40fb3f96cae485cb2f2f96717edff838bcbf3`.
+  - Signing certificate: `f636afa4026a3706f8a2091248919f49b4daaafb086fe85df0853cde714eb3e4`
+    becomes `42020a2e28d4e630a4cd4742369e18b20169fac23ef1a4d2955e34a75801016c`.
+
 ## [0.3.4] - Frozen release candidate
 
 Version 0.3.4 is a frozen release candidate. Availability is established only
@@ -441,6 +461,7 @@ Registry readbacks; this immutable entry is not rewritten after publication.
   publishable history; authenticated public release receipts remain supported.
 
 [Unreleased]: #unreleased
+[0.3.5]: #035---frozen-release-candidate
 [0.3.4]: #034---frozen-release-candidate
 [0.3.3]: #033---frozen-release-candidate
 [0.3.2]: #032---frozen-release-candidate
