@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.3.4",
+  "packageVersion": "0.3.5",
   "npm": {
-    "sha256": "4d624374849e66ae6ed694c942875a123b3795709b8c7972a360034595049d25",
+    "sha256": "83c2be4c7f1e5948b6a7815a849835f90a1bbdc7e6e05c388babfa5842777e27",
     "fileCount": 60,
     "files": [
       "CHANGELOG.md",
@@ -68,7 +68,7 @@
     ]
   },
   "mcpb": {
-    "sha256": "3e4ed468e41c59f235221a5f0178b6b0e8946602bc33021f050bb62e33d05c41",
+    "sha256": "ffc06b036bb724250d2a05c35f8a53a6ae1f5f68ed95c42fb2a2d40b8195a441",
     "totalFileCount": 2412,
     "dependencyFileCount": 2373,
     "runtimeFiles": [
@@ -151,7 +151,7 @@
     ]
   },
   "release": {
-    "serverJsonSha256": "ba24a885adb0b14ef23f6307390bdfab3d81d2715e6606c2ac511158dc5d781a",
-    "sbomCanonicalSha256": "fdb7215f7716c330aad721cbe6d1a91012bf1b4b77c8e7dd88235f4a0c95a0e6"
+    "serverJsonSha256": "5a16b0735e31045cd6e57f1511c16db1fc45d079131a87d470f298de0a1c2ca9",
+    "sbomCanonicalSha256": "98f917ead5701179c0c42f5a13a233fae5ebd9c42511820d6763748b8ed53480"
   }
 }
