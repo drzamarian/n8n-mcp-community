@@ -22,6 +22,12 @@ certificates are public verification material, not signing secrets. Arbitrary
 PEMs, private keys, certificate-store exports, and unused certificate slots
 remain forbidden by the Git-index boundary gate.
 
+The v0.3.5 release commit replaced the trust anchor and the signing certificate
+after the original private keys were lost in a disk failure. A rotation is an
+ordinary reviewed release transition: the new anchor, the policy digests, and
+the artifact receipt land in one commit, and earlier tags keep the chain pinned
+in their own commits.
+
 ## Stage 1: freeze the public release candidate
 
 Private development candidates do not require a human artifact receipt. Their
